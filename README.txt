@@ -1,3 +1,43 @@
-LEEU SHOT v1.0 — Android Chrome
-Upload all files to an HTTPS static host (e.g. GitHub Pages). Open the HTTPS URL in Android Chrome, enable Bluetooth, close the official scale app, tap DOT 연결 and choose the scale. Demo works without hardware. Use a known calibration weight to verify the raw weight divisor in diagnostics. The official protocol does not specify weight scaling; default 1000 is an assumption. CRC uses reflected IBM polynomial A001, init FFFF, big-endian transmission; verify with hardware. Manual start is pump-start timing; auto starts at 0.3g, not pump start. Target alarm does not stop machine. Shot records are local to browser. No physical BLE testing performed.
-Protocol: https://github.com/TIMEMORE-COFFEE/open-scale-protocol
+LEEU SHOT v1.0.2 — 2026-12-03
+
+변경 내용
+• 2400Hz 사각파 3회 알림(각 0.21초, 0.3초 간격), 음량 0~100%, 테스트 버튼.
+• 종료 후 추출량·시간·유속·비율·그래프·목표선 고정. 초기화 전 시작/영점/데모로 결과를 지우지 않음.
+• 추출 중 컵 제거처럼 큰 무게 하락이 들어오면 직전 정상 측정값으로 종료.
+• 영점 후 자동 대기 옵션(기본 꺼짐). 영점 명령 뒤 0±0.2g 수신 확인 후 대기.
+• 무게 증가 정지 자동 종료(기본 켜짐, 3초), 설정 1~30초. 0.2g 이상 증가하면 대기시간 갱신.
+• 음수 추출 비율 방지. 샷 시작 당시 원두·투입량·목표량 보존.
+• v1.0.2 PWA 캐시, 이전 LEEU SHOT 캐시 정리. 기존 BLE 통신 코드는 유지.
+
+사용 방법
+1. 저울 연결 → 컵 올리기 → 영점.
+2. 자동 대기 옵션이 꺼져 있으면 기존처럼 시작/대기를 누르기.
+3. 목표량 도달 시 3회 알림. 알림은 머신을 멈추지 않음.
+4. 종료 버튼 또는 자동 종료로 결과 고정. 컵 제거 후에도 보관.
+5. 다음 샷은 초기화를 누르고 영점부터 다시 진행.
+설정의 3회 알림음 테스트를 먼저 누르고 태블릿 미디어 음량을 조절하세요.
+앱 음량 100%도 기기 자체 음량/스피커의 한도를 넘지는 않습니다.
+
+GitHub 업데이트 (현재 파일은 아직 업로드/게시되지 않았음)
+1. 기존 저장소 파일을 먼저 다운로드해 백업합니다.
+2. ZIP을 풀고 https://github.com/factory402-sketch/leeu-shot/upload/main 을 엽니다.
+3. 아래 파일 5개를 저장소 최상위에 올려 기존 파일을 교체합니다.
+   index.html / sw.js / manifest.json / icon.svg / README.txt
+   ZIP이나 파일을 담은 폴더 자체를 업로드하지 마세요.
+4. Commit changes에 Update LEEU SHOT v1.0.2를 입력하고 저장합니다.
+   이 단계는 기존 Pages 설정에 따라 공개 사이트 업데이트를 시작합니다.
+5. GitHub Actions의 Pages 배포 완료를 확인합니다.
+6. 태블릿에서 https://factory402-sketch.github.io/leeu-shot/ 을 새로고침해
+   업데이트를 받은 뒤, 모든 LEEU SHOT 탭과 설치 앱 창을 닫고 다시 엽니다.
+   헤더에 v1.0.2가 표시되는지 확인합니다. 앱 재설치는 필요하지 않습니다.
+   기존 창이 열려 있으면 이전 서비스 워커가 유지될 수 있습니다.
+   기존 버전이 계속 보이면 온라인 상태에서 새로고침→모든 창 닫기→재실행합니다.
+   사이트 데이터 삭제는 저장된 샷 기록을 없앨 수 있으므로 먼저 CSV를 내보내세요.
+
+검증 범위
+코드 자동 검사 통과: BLE 원본 일치, CRC 0000 프레임, 분할 패킷 수신,
+자동 시작, 목표 알림, 결과 고정, 컵 제거, 음수 비율, 자동 종료 설정,
+영점 후 자동 대기, 3회 오디오 예약, PWA 캐시 정리 및 범위 제한.
+실제 DOT 연결, 실제 스피커 음량, 태블릿 PWA 업데이트는 이번 작업에서 기기 검증하지 않았습니다.
+매장에서는 알림음 테스트→실제 추출→컵 제거 후 값 유지→초기화를 확인하세요.
+브라우저/앱을 종료하면 저장하지 않은 결과는 유지되지 않으니 필요한 샷은 저장하세요.
