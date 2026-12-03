@@ -1,0 +1,3 @@
+LEEU SHOT v1.0 — Android Chrome
+Upload all files to an HTTPS static host (e.g. GitHub Pages). Open the HTTPS URL in Android Chrome, enable Bluetooth, close the official scale app, tap DOT 연결 and choose the scale. Demo works without hardware. Use a known calibration weight to verify the raw weight divisor in diagnostics. The official protocol does not specify weight scaling; default 1000 is an assumption. CRC uses reflected IBM polynomial A001, init FFFF, big-endian transmission; verify with hardware. Manual start is pump-start timing; auto starts at 0.3g, not pump start. Target alarm does not stop machine. Shot records are local to browser. No physical BLE testing performed.
+Protocol: https://github.com/TIMEMORE-COFFEE/open-scale-protocol
