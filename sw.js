@@ -1,4 +1,4 @@
-const CACHE='leeu-shot-v1.0.2';
+const CACHE='leeu-shot-v1.0.3';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 // Activate after old app windows close; never reload an extraction in progress.
