@@ -1,8 +1,8 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15232f"><title>LEEU SHOT v2.1.1 Dual Beta</title><style>*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eef4f8;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}header,section{background:#1c2d3b;border-radius:18px;padding:20px;margin-bottom:12px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{margin:0;letter-spacing:3px}small,label{color:#aabfce}button,input,select{font:inherit;color:inherit;background:#293f50;border:1px solid #577083;border-radius:10px;padding:12px}button{cursor:pointer}button:disabled{opacity:.4}.green{color:#66e5a1}.weight{text-align:center;font-size:clamp(80px,18vw,180px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.weight small{font-size:30px}.metrics,.controls{display:flex;gap:12px;flex-wrap:wrap}.metrics>div,.controls>label{flex:1;min-width:100px;text-align:center}.metrics b{display:block;font-size:32px}input,select{width:100%;margin-top:6px}canvas{width:100%;height:250px}#status{overflow-wrap:anywhere}#log{white-space:pre-wrap;font:12px monospace;max-height:160px;overflow:auto}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}p{margin:8px 0}
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15232f"><title>LEEU SHOT v2.1.2 Dual Beta</title><style>*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eef4f8;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}header,section{background:#1c2d3b;border-radius:18px;padding:20px;margin-bottom:12px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{margin:0;letter-spacing:3px}small,label{color:#aabfce}button,input,select{font:inherit;color:inherit;background:#293f50;border:1px solid #577083;border-radius:10px;padding:12px}button{cursor:pointer}button:disabled{opacity:.4}.green{color:#66e5a1}.weight{text-align:center;font-size:clamp(80px,18vw,180px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.weight small{font-size:30px}.metrics,.controls{display:flex;gap:12px;flex-wrap:wrap}.metrics>div,.controls>label{flex:1;min-width:100px;text-align:center}.metrics b{display:block;font-size:32px}input,select{width:100%;margin-top:6px}canvas{width:100%;height:250px}#status{overflow-wrap:anywhere}#log{white-space:pre-wrap;font:12px monospace;max-height:160px;overflow:auto}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}p{margin:8px 0}
 .amount{flex:1;min-width:132px;text-align:center;color:#aabfce}.amount label{display:block}.amount input{text-align:center;font-variant-numeric:tabular-nums;margin-bottom:10px}.dial{--turn:0deg;position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 auto 3px;touch-action:none;user-select:none;cursor:grab;border:1px solid #8199a6;border-radius:50%;background:radial-gradient(circle,#3b5667 0%,#2d4859 60%,#1c3241 63%,#263d4c 70%);color:#fff;font-size:13px;font-weight:700}.dial::before{content:"";position:absolute;inset:5px;border-radius:50%;transform:rotate(var(--turn));background:radial-gradient(circle at center 6px,#f3ca78 0 3px,transparent 4px);pointer-events:none}.dial:active{cursor:grabbing}.dial:focus-visible{outline:2px solid #f3ca78;outline-offset:3px}.amount-note{text-align:center;margin:8px 0 14px}
 body[data-group="2"] h1{color:#78b9ef}body[data-group="1"] h1{color:#66e5a1}main{padding:10px}header,section{padding:12px;margin-bottom:8px}.weight{font-size:clamp(48px,14vw,130px)}canvas{height:180px}.metrics b{font-size:24px}.controls>label,.amount{min-width:90px}.dial{width:58px;height:58px}button,input,select{padding:8px}h1{font-size:20px}
 .preset-box{margin:8px 0 12px;border:1px solid #577083;border-radius:10px;padding:10px}.preset-box summary{color:#e8d5a7;font-weight:700;cursor:pointer;padding:4px}.preset-line{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin-top:8px}.preset-line label{flex:1;min-width:145px}.preset-line button{min-height:40px}.preset-box #presetMessage{margin:6px 0 0;min-height:1.4em;color:#aabfce;overflow-wrap:anywhere}.preset-box input,.preset-box select{margin-top:2px}
-</style><main><header><div><h1>LEEU SHOT</h1><small>ESPRESSO PROFILER · v2.1.1 Dual Beta</small></div><div><select id="kind" aria-label="저울 종류"><option value="dot">TIMEMORE DOT</option><option value="pearl">ACAIA PEARL 구형</option><option value="lunar">ACAIA LUNAR 구형</option></select><button id="connect">저울 연결</button> <button id="demo">데모</button></div></header><section><p><small>실험 버전 · 구형 ACAIA 실물 검증 전 · 저울 단위를 g로 설정하세요.</small></p><p id="status">연결 대기</p><small id="battery">배터리 —</small><div class="weight" id="weight">0.0 <small>g</small></div><div class="metrics"><div><small>시간</small><b id="time">0.0 s</b></div><div><small>유속</small><b id="flow">0.0</b><small>g/s</small></div><div><small>비율</small><b id="ratio">1:0.00</b></div></div><canvas id="chart"></canvas><small>흰색: 추출량 · 녹색: 유속 · 노란색: 목표량</small></section><section><div class="controls"><label>원두<select id="bean"><option>아직꿈</option><option>낯선골목</option><option>괜찮아</option><option>기타</option></select></label><div class="amount"><label for="dose">투입량(g)</label><input id="dose" type="number" inputmode="decimal" min="1" max="999.9" required value="18" step="0.1"><div class="dial" id="doseDial" role="slider" tabindex="0" aria-label="투입량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="18"><span aria-hidden="true">18.0</span></div></div><div class="amount"><label for="target">목표량(g)</label><input id="target" type="number" inputmode="decimal" min="1" max="999.9" required value="36" step="0.1"><div class="dial" id="targetDial" role="slider" tabindex="0" aria-label="목표량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="36"><span aria-hidden="true">36.0</span></div></div><label>시작 방식<select id="mode"><option value="manual">수동</option><option value="auto">첫 방울 자동</option></select></label></div><p class="amount-note"><small id="dialHint">숫자를 직접 입력하거나 원형 다이얼을 돌려 조절하세요. 한 눈금은 0.1g입니다.</small></p><details class="preset-box"><summary>원두 프리셋</summary><div class="preset-line"><label for="presetList">저장된 프리셋<select id="presetList"><option value="">프리셋 선택</option></select></label><button type="button" id="presetApply">적용</button><button type="button" id="presetDelete">삭제</button></div><div class="preset-line"><label for="presetName">프리셋 이름<input id="presetName" maxlength="40" placeholder="예: 아직꿈 · 에스프레소" autocomplete="off"></label><button type="button" id="presetSave">현재 값 저장</button></div><p id="presetMessage" role="status">목록은 두 그룹이 공유하고, 적용은 이 그룹에만 됩니다.</p></details><p id="hint">컵을 올리고 영점을 맞춘 뒤 시작하세요.</p><div class="actions"><button id="tare">영점</button><button id="start">시작 / 대기</button><button id="stop">종료</button><button id="reset">초기화</button></div></section><section><h3>샷 분석</h3><p id="summary">기록 없음</p><div class="actions"><button id="save">샷 저장</button><button id="csv">CSV 내보내기</button></div><p id="history"></p></section><section><details><summary>연결 진단 / 설정</summary><h3>알림 / 자동 추출</h3><label>알림 음량 <output id="volumeLabel">100%</output><input id="volume" type="range" min="0" max="100" value="100"></label><button id="testSound">3회 알림음 테스트</button><p id="audioStatus">태블릿 미디어 음량도 함께 조절하세요.</p><label><input id="autoArm" type="checkbox" style="width:auto"> 영점 후 첫 방울 자동 대기</label><p><label><input id="autoStop" type="checkbox" style="width:auto" checked> 무게 증가가 멈추면 자동 종료</label></p><label>자동 종료 대기(초)<input id="inactivity" type="number" min="1" max="30" step="0.5" value="3"></label><p>0.2g 이상 증가하면 대기 시간이 갱신됩니다. 종료 결과는 초기화할 때까지 유지됩니다.</p><label>무게 원시값 환산 (g당 원시값)<select id="scale"><option value="1000">1000 (mg 가정)</option><option value="10">10 (0.1g 가정)</option><option value="100">100 (0.01g 가정)</option><option value="1">1</option></select></label><p>공식 문서에 무게 배율이 명시되지 않아 알려진 무게로 확인해야 합니다. CRC 0000 예약 필드는 허용합니다. 단위 응답이 없으면 저울이 g 모드인지 직접 확인하세요.</p><button id="confirmGram">저울 g 모드 확인</button> <button id="disconnect">연결 해제</button><pre id="log"></pre></details></section></main><script>
+.quick-targets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}.quick-targets button{min-height:44px}.quick-targets button[aria-pressed="true"]{background:#d5b16d;color:#101b25;border-color:#ffda84;font-weight:750}.quick-note{text-align:center;min-height:1em;margin:0;color:#aabfce;font-size:.83rem}.preset-line .pair-input{min-width:80px}.preset-box .ab-hint{color:#aabfce;font-size:.84rem;margin:6px 0}</style><main><header><div><h1>LEEU SHOT</h1><small>ESPRESSO PROFILER · v2.1.2 Dual Beta</small></div><div><select id="kind" aria-label="저울 종류"><option value="dot">TIMEMORE DOT</option><option value="pearl">ACAIA PEARL 구형</option><option value="lunar">ACAIA LUNAR 구형</option></select><button id="connect">저울 연결</button> <button id="demo">데모</button></div></header><section><p><small>실험 버전 · 구형 ACAIA 실물 검증 전 · 저울 단위를 g로 설정하세요.</small></p><p id="status">연결 대기</p><small id="battery">배터리 —</small><div class="weight" id="weight">0.0 <small>g</small></div><div class="metrics"><div><small>시간</small><b id="time">0.0 s</b></div><div><small>유속</small><b id="flow">0.0</b><small>g/s</small></div><div><small>비율</small><b id="ratio">1:0.00</b></div></div><canvas id="chart"></canvas><small>흰색: 추출량 · 녹색: 유속 · 노란색: 목표량</small></section><section><div class="controls"><label>원두<select id="bean"><option>아직꿈</option><option>낯선골목</option><option>괜찮아</option><option>기타</option></select></label><div class="amount"><label for="dose">투입량(g)</label><input id="dose" type="number" inputmode="decimal" min="1" max="999.9" required value="18" step="0.1"><div class="dial" id="doseDial" role="slider" tabindex="0" aria-label="투입량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="18"><span aria-hidden="true">18.0</span></div></div><div class="amount"><label for="target">목표량(g)</label><input id="target" type="number" inputmode="decimal" min="1" max="999.9" required value="36" step="0.1"><div class="dial" id="targetDial" role="slider" tabindex="0" aria-label="목표량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="36"><span aria-hidden="true">36.0</span></div></div><label>시작 방식<select id="mode"><option value="manual">수동</option><option value="auto">첫 방울 자동</option></select></label></div><p class="amount-note"><small id="dialHint">숫자를 직접 입력하거나 원형 다이얼을 돌려 조절하세요. 한 눈금은 0.1g입니다.</small></p><div class="quick-targets" role="group" aria-label="목표량 빠른 선택"><button type="button" id="quickA" aria-pressed="false">A</button><button type="button" id="quickB" aria-pressed="false">B</button><button type="button" id="quickEdit">A·B 편집</button></div><p id="quickNote" class="quick-note" role="status"></p><details class="preset-box" id="presetBox"><summary>원두 프리셋</summary><div class="preset-line"><label for="presetList">저장된 프리셋<select id="presetList"><option value="">프리셋 선택</option></select></label><button type="button" id="presetApply">적용</button><button type="button" id="presetDelete">삭제</button></div><div class="preset-line"><label class="pair-input" for="targetAEdit">목표량 A (g)<input id="targetAEdit" type="number" inputmode="decimal" min="1" max="999.9" step="0.1" placeholder="현재 목표량"></label><label class="pair-input" for="targetBEdit">목표량 B (g)<input id="targetBEdit" type="number" inputmode="decimal" min="1" max="999.9" step="0.1" placeholder="미설정"></label><button type="button" id="pairSave">이 그룹 A·B 저장</button></div><p class="ab-hint">A를 비우면 현재 목표량, B를 비우면 미설정으로 저장합니다. 원두 프리셋 저장 시 A·B도 함께 저장됩니다.</p><div class="preset-line"><label for="presetName">프리셋 이름<input id="presetName" maxlength="40" placeholder="예: 아직꿈 · 에스프레소" autocomplete="off"></label><button type="button" id="presetSave">원두 프리셋 저장</button></div><p id="presetMessage" role="status">목록은 두 그룹이 공유하고, 적용은 이 그룹에만 됩니다.</p></details><p id="hint">컵을 올리고 영점을 맞춘 뒤 시작하세요.</p><div class="actions"><button id="tare">영점</button><button id="start">시작 / 대기</button><button id="stop">종료</button><button id="reset">초기화</button></div></section><section><h3>샷 분석</h3><p id="summary">기록 없음</p><div class="actions"><button id="save">샷 저장</button><button id="csv">CSV 내보내기</button></div><p id="history"></p></section><section><details><summary>연결 진단 / 설정</summary><h3>알림 / 자동 추출</h3><label>알림 음량 <output id="volumeLabel">100%</output><input id="volume" type="range" min="0" max="100" value="100"></label><button id="testSound">3회 알림음 테스트</button><p id="audioStatus">태블릿 미디어 음량도 함께 조절하세요.</p><label><input id="autoArm" type="checkbox" style="width:auto"> 영점 후 첫 방울 자동 대기</label><p><label><input id="autoStop" type="checkbox" style="width:auto" checked> 무게 증가가 멈추면 자동 종료</label></p><label>자동 종료 대기(초)<input id="inactivity" type="number" min="1" max="30" step="0.5" value="3"></label><p>0.2g 이상 증가하면 대기 시간이 갱신됩니다. 종료 결과는 초기화할 때까지 유지됩니다.</p><label>무게 원시값 환산 (g당 원시값)<select id="scale"><option value="1000">1000 (mg 가정)</option><option value="10">10 (0.1g 가정)</option><option value="100">100 (0.01g 가정)</option><option value="1">1</option></select></label><p>공식 문서에 무게 배율이 명시되지 않아 알려진 무게로 확인해야 합니다. CRC 0000 예약 필드는 허용합니다. 단위 응답이 없으면 저울이 g 모드인지 직접 확인하세요.</p><button id="confirmGram">저울 g 모드 확인</button> <button id="disconnect">연결 해제</button><pre id="log"></pre></details></section></main><script>
 const group=new URLSearchParams(location.search).get('group')==='2'?'2':'1';const $=id=>document.getElementById(id);const storagePrefix='leeuDual:'+group+':';let dev,tx,rx,buffer=[],demo=false,demoTimer,weight=0,flow=0,base=0,state='idle',startAt=0,elapsed=0,points=[],alerted=false,audio,first=null,unit=null,lastPacket=0,overload=false,shots=[],finalShot=null,shotConfig=null,lastGrowthAt=0,growthWeight=0,pendingTare=false,tareTimer;try{shots=JSON.parse(localStorage.getItem(storagePrefix+'shots')||'[]')}catch{};const status=s=>$('status').textContent=s;function log(s){$('log').textContent=(s+'\n'+$('log').textContent).slice(0,4000)}function crc(a){let c=65535;for(const b of a){c^=b;for(let i=0;i<8;i++)c=c&1?(c>>>1)^0xa001:c>>>1}return c}function frame(op,cmd,p=[]){let a=[165,90,op,cmd,p.length>>8,p.length&255,...p],c=crc(a);return Uint8Array.from([...a,0,0])}let queue=Promise.resolve();function send(op,cmd,p=[]){const ch=tx;queue=queue.catch(()=>{}).then(()=>{if(!ch||ch!==tx)throw Error('저울 미연결');return ch.writeValueWithoutResponse(frame(op,cmd,p))});return queue}function receive(v){buffer.push(...new Uint8Array(v.buffer,v.byteOffset,v.byteLength));while(buffer.length>=8){if(buffer[0]!==165||buffer[1]!==90){buffer.shift();continue}let n=buffer[4]*256+buffer[5];if(n>256){buffer.shift();continue}if(buffer.length<n+8)return;let a=buffer.splice(0,n+8),c=crc(a.slice(0,-2));if((a.at(-2)!==0||a.at(-1)!==0)&&c!==(a.at(-2)*256+a.at(-1))){log('CRC 불일치: '+a.map(x=>x.toString(16).padStart(2,'0')).join(' '));continue}let d=new DataView(Uint8Array.from(a.slice(6,-2)).buffer),cmd=a[3];if(cmd===1&&n===9){lastPacket=performance.now();overload=!!d.getUint8(8);if(overload){status('저울 과부하');finish();continue}if(unit!==0){status('데이터 수신 정상 · g 모드 확인 필요');continue}status('DOT 연결됨 · g');sample(d.getInt32(0)/Number($('scale').value),d.getInt16(4)/10)}else if(cmd===5&&n===2){$('battery').textContent='배터리 '+d.getUint8(1)+'%'}else if(cmd===6&&n===1&&a[2]!==3){unit=d.getUint8(0);if(unit===1)send(3,6,[0]).then(()=>send(2,6)).catch(e=>log(e.message));else status('DOT 연결됨 · g')}else if(a[2]===3&&n===1){log('명령 '+cmd+' 응답 '+d.getUint8(0));if(cmd===13&&d.getUint8(0)===1)base=0}}}// Only retry the already authorized device, while this app session stays open.
 const retryDelays=[1000,2000,4000,8000,10000];
 let kind='dot', heartbeat, abuf=[], previousA=null; const scaleName=()=>kind==='dot'?'DOT':kind==='pearl'?'PEARL':'LUNAR';
@@ -179,6 +179,47 @@ const pm=s=>$('presetMessage').textContent=s;
 const presetName=x=>typeof x==='string'?x.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,40):'';
 const presetID=name=>presetName(name).toLocaleLowerCase('ko');
 const grams=n=>typeof n==='number'&&Number.isFinite(n)&&n>=1&&n<=999.9&&Math.abs(Math.round(n*10)-n*10)<1e-7;
+const pairKey=storagePrefix+'targetPair:v1';
+let pair={a:Number($('target').value)||36,b:null,active:'a'};
+const quiet=s=>$('quickNote').textContent=s;
+const busy=()=>state==='running'||state==='armed'||pendingTare;
+const isBlank=id=>$(id).value===''&&!$(id).validity?.badInput;
+function pairInputs(){
+  return {
+    a:isBlank('targetAEdit')?$('target').valueAsNumber:$('targetAEdit').valueAsNumber,
+    b:isBlank('targetBEdit')?null:$('targetBEdit').valueAsNumber
+  };
+}
+const validPair=p=>p&&grams(p.a)&&(p.b===null||grams(p.b));
+const pairOf=p=>({a:grams(p.targetA)?p.targetA:p.target,b:grams(p.targetB)?p.targetB:null});
+function syncQuick(){
+  for(const k of ['a','b']){
+    const b=$('quick'+k.toUpperCase()),v=pair[k];
+    const active=v!==null&&k===pair.active&&Math.abs(Number($('target').value)-v)<1e-7;
+    b.textContent=k.toUpperCase()+' · '+(v===null?'미설정':v.toFixed(1)+'g');
+    b.setAttribute('aria-pressed',String(active));
+  }
+}
+function fillPair(p){
+  $('targetAEdit').value=grams(p.a)?p.a.toFixed(1):'';
+  $('targetBEdit').value=grams(p.b)?p.b.toFixed(1):'';
+}
+function chooseTarget(k,save=true){
+  if(busy()){quiet('추출 또는 영점 대기가 끝난 뒤 목표량을 바꿔주세요.');return}
+  if(pair[k]===null){
+    $('presetBox').open=true;$('targetBEdit').focus();quiet('목표량 B를 먼저 입력하고 저장하세요.');return
+  }
+  pair.active=k;$('target').value=pair[k].toFixed(1);
+  $('target').dispatchEvent(new Event('input',{bubbles:true}));
+  syncQuick();
+  if(!save)return;
+  try{localStorage.setItem(pairKey,JSON.stringify(pair));quiet('')}
+  catch{quiet('목표량은 적용했지만 브라우저에 저장하지 못했어요.')}
+}
+function activatePair(values,k='a',save=true){
+  pair={a:values.a,b:values.b,active:k};
+  fillPair(pair);chooseTarget(k==='b'&&pair.b!==null?'b':'a',save);
+}
 function savedPresets(){
   let list=JSON.parse(localStorage.getItem(presetKey)||'[]');
   if(!Array.isArray(list))return [];
@@ -189,7 +230,7 @@ function refreshPresets(keep=$('presetList').value){
   let stored=[];
   try{stored=savedPresets()}catch{pm('프리셋 목록을 읽을 수 없어요. 브라우저 저장 설정을 확인해 주세요.')}
   list.replaceChildren(new Option('프리셋 선택',''));
-  for(const p of stored)list.add(new Option(p.name+' · '+p.dose.toFixed(1)+' → '+p.target.toFixed(1)+'g',presetID(p.name)));
+  for(const p of stored)list.add(new Option(p.name+' · '+p.dose.toFixed(1)+' → '+pairOf(p).a.toFixed(1)+(pairOf(p).b===null?'g':' / '+pairOf(p).b.toFixed(1)+'g'),presetID(p.name)));
   list.value=stored.some(p=>presetID(p.name)===keep)?keep:'';
   $('presetApply').disabled=$('presetDelete').disabled=!list.value;
 }
@@ -200,10 +241,9 @@ function applyPresetValues(p){
     let item=new Option(p.name,p.name);item.dataset.customPreset='1';bean.add(item);
   }
   bean.value=p.name;
-  for(const k of ['dose','target']){
-    $(k).value=p[k].toFixed(1);
-    $(k).dispatchEvent(new Event('input',{bubbles:true}));
-  }
+  $('dose').value=p.dose.toFixed(1);
+  $('dose').dispatchEvent(new Event('input',{bubbles:true}));
+  activatePair(pairOf(p),'a',false);
 }
 function selectedPreset(){
   const id=$('presetList').value;
@@ -212,21 +252,24 @@ function selectedPreset(){
 $('presetList').addEventListener('change',()=>{
   const enabled=!!$('presetList').value;
   $('presetApply').disabled=$('presetDelete').disabled=!enabled;
-  try{let p=selectedPreset();if(p)$('presetName').value=p.name}catch{pm('저장된 프리셋을 읽지 못했어요.')}
+  try{let p=selectedPreset();if(p){$('presetName').value=p.name;fillPair(pairOf(p))}}catch{pm('저장된 프리셋을 읽지 못했어요.')}
 });
 $('presetSave').onclick=()=>{
-  const name=presetName($('presetName').value),dose=$('dose').valueAsNumber,target=$('target').valueAsNumber;
+  if(busy()){pm('추출 또는 영점 대기가 끝난 뒤 저장해 주세요.');return}
+  const name=presetName($('presetName').value),dose=$('dose').valueAsNumber,values=pairInputs();
   if(!name){pm('저장할 원두나 레시피 이름을 먼저 입력하세요.');$('presetName').focus();return}
-  if(!grams(dose)||!grams(target)){pm('투입량과 목표량을 1~999.9g, 0.1g 단위로 입력하세요.');return}
+  if(!grams(dose)||!validPair(values)){pm('투입량과 목표량은 1~999.9g, 0.1g 단위로 입력하세요.');return}
   try{
     const id=presetID(name),list=savedPresets(),i=list.findIndex(p=>presetID(p.name)===id);
     if(i>=0&&!confirm('‘'+name+'’ 프리셋을 현재 값으로 덮어쓸까요?'))return;
     if(i<0&&list.length>=100){pm('프리셋은 최대 100개까지 저장할 수 있어요.');return}
-    const p={name,dose,target};
+    const p={name,dose,target:values.a,targetA:values.a,targetB:values.b};
     if(i>=0)list[i]=p;else list.push(p);
     localStorage.setItem(presetKey,JSON.stringify(list));
     refreshPresets(id);
-    pm('‘'+name+'’ 저장됨. 적용을 누르면 이 그룹에 불러옵니다.');
+    applyPresetValues(p);
+    try{localStorage.setItem(appliedKey,JSON.stringify(p));localStorage.setItem(pairKey,JSON.stringify(pair))}catch{quiet('프리셋은 저장했지만 그룹 설정 복원은 실패했어요.')}
+    pm('‘'+name+'’ 저장됨 · 이 그룹에 적용했어요.');
   }catch{pm('프리셋을 저장하지 못했어요. 브라우저 저장 설정을 확인해 주세요.')}
 };
 $('presetApply').onclick=()=>{
@@ -235,7 +278,7 @@ $('presetApply').onclick=()=>{
     const p=selectedPreset();
     if(!p){refreshPresets();return}
     applyPresetValues(p);
-    try{localStorage.setItem(appliedKey,JSON.stringify(p))}
+    try{localStorage.setItem(appliedKey,JSON.stringify(p));localStorage.setItem(pairKey,JSON.stringify(pair))}
     catch{pm('현재 그룹에는 적용했지만, 새로고침 뒤 복원할 수 없어요.');return}
     pm('‘'+p.name+'’을 GROUP '+group.padStart(2,'0')+'에 적용했어요.');
   }catch{pm('이 프리셋을 불러오지 못했어요.')}
@@ -257,5 +300,20 @@ try{
     applyPresetValues(last);refreshPresets(presetID(last.name));
   }else refreshPresets();
 }catch{refreshPresets()}
-
+try{const lastPair=JSON.parse(localStorage.getItem(pairKey)||'null');if(validPair(lastPair))activatePair(lastPair,lastPair.active==='b'?'b':'a',false)}catch{}
+$('target').addEventListener('input',syncQuick);
+$('targetDial').addEventListener('keydown',syncQuick);
+$('targetDial').addEventListener('pointermove',syncQuick);
+$('target').addEventListener('blur',syncQuick);
+$('quickA').onclick=()=>chooseTarget('a');
+$('quickB').onclick=()=>chooseTarget('b');
+$('quickEdit').onclick=()=>{$('presetBox').open=true;fillPair(pair);$('targetAEdit').focus()};
+$('pairSave').onclick=()=>{
+  if(busy()){pm('추출이 끝난 뒤 저장해 주세요.');return}
+  const values=pairInputs();
+  if(!validPair(values)){pm('목표량 A·B는 1~999.9g, 0.1g 단위로 입력하세요.');return}
+  activatePair(values,'a');
+  pm('이 그룹의 A·B를 설정했어요. 원두 프리셋에도 기억하려면 ‘원두 프리셋 저장’을 누르세요.');
+};
+syncQuick();
 </script></html>
