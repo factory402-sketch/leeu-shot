@@ -1,18 +1,33 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15232f"><title>LEEU SHOT v2.1.3 Dual Beta</title><style>*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eef4f8;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}header,section{background:#1c2d3b;border-radius:18px;padding:20px;margin-bottom:12px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{margin:0;letter-spacing:3px}small,label{color:#aabfce}button,input,select{font:inherit;color:inherit;background:#293f50;border:1px solid #577083;border-radius:10px;padding:12px}button{cursor:pointer}button:disabled{opacity:.4}.green{color:#66e5a1}.weight{text-align:center;font-size:clamp(80px,18vw,180px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.weight small{font-size:30px}.metrics,.controls{display:flex;gap:12px;flex-wrap:wrap}.metrics>div,.controls>label{flex:1;min-width:100px;text-align:center}.metrics b{display:block;font-size:32px}input,select{width:100%;margin-top:6px}canvas{width:100%;height:250px}#status{overflow-wrap:anywhere}#log{white-space:pre-wrap;font:12px monospace;max-height:160px;overflow:auto}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}p{margin:8px 0}
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15232f"><title>LEEU SHOT v2.1.4 Dual Beta</title><style>*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eef4f8;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}header,section{background:#1c2d3b;border-radius:18px;padding:20px;margin-bottom:12px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{margin:0;letter-spacing:3px}small,label{color:#aabfce}button,input,select{font:inherit;color:inherit;background:#293f50;border:1px solid #577083;border-radius:10px;padding:12px}button{cursor:pointer}button:disabled{opacity:.4}.green{color:#66e5a1}.weight{text-align:center;font-size:clamp(80px,18vw,180px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.weight small{font-size:30px}.metrics,.controls{display:flex;gap:12px;flex-wrap:wrap}.metrics>div,.controls>label{flex:1;min-width:100px;text-align:center}.metrics b{display:block;font-size:32px}input,select{width:100%;margin-top:6px}canvas{width:100%;height:250px}#status{overflow-wrap:anywhere}#log{white-space:pre-wrap;font:12px monospace;max-height:160px;overflow:auto}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}p{margin:8px 0}
 .amount{flex:1;min-width:132px;text-align:center;color:#aabfce}.amount label{display:block}.amount input{text-align:center;font-variant-numeric:tabular-nums;margin-bottom:10px}.dial{--turn:0deg;position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 auto 3px;touch-action:none;user-select:none;cursor:grab;border:1px solid #8199a6;border-radius:50%;background:radial-gradient(circle,#3b5667 0%,#2d4859 60%,#1c3241 63%,#263d4c 70%);color:#fff;font-size:13px;font-weight:700}.dial::before{content:"";position:absolute;inset:5px;border-radius:50%;transform:rotate(var(--turn));background:radial-gradient(circle at center 6px,#f3ca78 0 3px,transparent 4px);pointer-events:none}.dial:active{cursor:grabbing}.dial:focus-visible{outline:2px solid #f3ca78;outline-offset:3px}.amount-note{text-align:center;margin:8px 0 14px}
 body[data-group="2"] h1{color:#78b9ef}body[data-group="1"] h1{color:#66e5a1}main{padding:10px}header,section{padding:12px;margin-bottom:8px}.weight{font-size:clamp(48px,14vw,130px)}canvas{height:180px}.metrics b{font-size:24px}.controls>label,.amount{min-width:90px}.dial{width:58px;height:58px}button,input,select{padding:8px}h1{font-size:20px}
 .preset-box{margin:8px 0 12px;border:1px solid #577083;border-radius:10px;padding:10px}.preset-box summary{color:#e8d5a7;font-weight:700;cursor:pointer;padding:4px}.preset-line{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin-top:8px}.preset-line label{flex:1;min-width:145px}.preset-line button{min-height:40px}.preset-box #presetMessage{margin:6px 0 0;min-height:1.4em;color:#aabfce;overflow-wrap:anywhere}.preset-box input,.preset-box select{margin-top:2px}
-.quick-targets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}.quick-targets button{min-height:44px}.quick-targets button[aria-pressed="true"]{background:#d5b16d;color:#101b25;border-color:#ffda84;font-weight:750}.quick-note{text-align:center;min-height:1em;margin:0;color:#aabfce;font-size:.83rem}.preset-line .pair-input{min-width:80px}.preset-box .ab-hint{color:#aabfce;font-size:.84rem;margin:6px 0}</style><main><header><div><h1>LEEU SHOT</h1><small>ESPRESSO PROFILER · v2.1.3 Dual Beta</small></div><div><select id="kind" aria-label="저울 종류"><option value="dot">TIMEMORE DOT</option><option value="pearl">ACAIA PEARL 구형</option><option value="lunar">ACAIA LUNAR 구형</option></select><button id="connect">저울 연결</button> <button id="demo">데모</button></div></header><section><p><small>실험 버전 · 구형 ACAIA 실물 검증 전 · 저울 단위를 g로 설정하세요.</small></p><p id="status">연결 대기</p><small id="battery">배터리 —</small><div class="weight" id="weight">0.0 <small>g</small></div><div class="metrics"><div><small>시간</small><b id="time">0.0 s</b></div><div><small>유속</small><b id="flow">0.0</b><small>g/s</small></div><div><small>비율</small><b id="ratio">1:0.00</b></div></div><canvas id="chart"></canvas><small>흰색: 추출량 · 녹색: 유속 · 노란색: 목표량</small></section><section><div class="controls"><label>원두<select id="bean"><option>아직꿈</option><option>낯선골목</option><option>괜찮아</option><option>기타</option></select></label><div class="amount"><label for="dose">투입량(g)</label><input id="dose" type="number" inputmode="decimal" min="1" max="999.9" required value="18" step="0.1"><div class="dial" id="doseDial" role="slider" tabindex="0" aria-label="투입량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="18"><span aria-hidden="true">18.0</span></div></div><div class="amount"><label for="target">목표량(g)</label><input id="target" type="number" inputmode="decimal" min="1" max="999.9" required value="36" step="0.1"><div class="dial" id="targetDial" role="slider" tabindex="0" aria-label="목표량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="36"><span aria-hidden="true">36.0</span></div></div><label>시작 방식<select id="mode"><option value="manual">수동</option><option value="auto">첫 방울 자동</option></select></label></div><p class="amount-note"><small id="dialHint">숫자를 직접 입력하거나 원형 다이얼을 돌려 조절하세요. 한 눈금은 0.1g입니다.</small></p><div class="quick-targets" role="group" aria-label="목표량 빠른 선택"><button type="button" id="quickA" aria-pressed="false">A</button><button type="button" id="quickB" aria-pressed="false">B</button><button type="button" id="quickEdit">A·B 편집</button></div><p id="quickNote" class="quick-note" role="status"></p><details class="preset-box" id="presetBox"><summary>원두 프리셋</summary><div class="preset-line"><label for="presetList">저장된 프리셋<select id="presetList"><option value="">프리셋 선택</option></select></label><button type="button" id="presetApply">적용</button><button type="button" id="presetDelete">삭제</button></div><div class="preset-line"><label class="pair-input" for="targetAEdit">목표량 A (g)<input id="targetAEdit" type="number" inputmode="decimal" min="1" max="999.9" step="0.1" placeholder="현재 목표량"></label><label class="pair-input" for="targetBEdit">목표량 B (g)<input id="targetBEdit" type="number" inputmode="decimal" min="1" max="999.9" step="0.1" placeholder="미설정"></label><button type="button" id="pairSave">이 그룹 A·B 저장</button></div><p class="ab-hint">A를 비우면 현재 목표량, B를 비우면 미설정으로 저장합니다. 원두 프리셋 저장 시 A·B도 함께 저장됩니다.</p><div class="preset-line"><label for="presetName">프리셋 이름<input id="presetName" maxlength="40" placeholder="예: 아직꿈 · 에스프레소" autocomplete="off"></label><button type="button" id="presetSave">원두 프리셋 저장</button></div><p id="presetMessage" role="status">목록은 두 그룹이 공유하고, 적용은 이 그룹에만 됩니다.</p></details><p id="hint">컵을 올리고 영점을 맞춘 뒤 시작하세요.</p><div class="actions"><button id="tare">영점</button><button id="start">시작 / 대기</button><button id="stop">종료</button><button id="reset">초기화</button></div></section><section><h3>샷 분석</h3><p id="summary">기록 없음</p><div class="actions"><button id="save">샷 저장</button><button id="csv">CSV 내보내기</button></div><p id="history"></p></section><section><details><summary>연결 진단 / 설정</summary><h3>알림 / 자동 추출</h3><label>알림 음량 <output id="volumeLabel">100%</output><input id="volume" type="range" min="0" max="100" value="100"></label><button id="testSound">3회 알림음 테스트</button><p id="audioStatus">태블릿 미디어 음량도 함께 조절하세요.</p><label><input id="autoArm" type="checkbox" style="width:auto"> 영점 후 첫 방울 자동 대기</label><p><label><input id="autoStop" type="checkbox" style="width:auto" checked> 무게 증가가 멈추면 자동 종료</label></p><label>자동 종료 대기(초)<input id="inactivity" type="number" min="1" max="30" step="0.5" value="3"></label><p>0.2g 이상 증가하면 대기 시간이 갱신됩니다. 종료 결과는 초기화할 때까지 유지됩니다.</p><label>TIMEMORE DOT 무게 원시값 환산 (g당 원시값)<select id="scale"><option value="1000">1000 (mg 가정)</option><option value="10" selected>10 (0.1g 가정)</option><option value="100">100 (0.01g 가정)</option><option value="1">1</option></select></label><p>공식 문서에 무게 배율이 명시되지 않아 알려진 무게로 확인해야 합니다. CRC 0000 예약 필드는 허용합니다. 단위 응답이 없으면 저울이 g 모드인지 직접 확인하세요.</p><button id="confirmGram">저울 g 모드 확인</button> <button id="disconnect">연결 해제</button><pre id="log"></pre></details></section></main><script>
-const group=new URLSearchParams(location.search).get('group')==='2'?'2':'1';const $=id=>document.getElementById(id);const storagePrefix='leeuDual:'+group+':';let dev,tx,rx,buffer=[],demo=false,demoTimer,weight=0,flow=0,base=0,state='idle',startAt=0,elapsed=0,points=[],alerted=false,audio,first=null,unit=null,lastPacket=0,overload=false,shots=[],finalShot=null,shotConfig=null,lastGrowthAt=0,growthWeight=0,pendingTare=false,tareTimer;try{shots=JSON.parse(localStorage.getItem(storagePrefix+'shots')||'[]')}catch{};const status=s=>$('status').textContent=s;function log(s){$('log').textContent=(s+'\n'+$('log').textContent).slice(0,4000)}function crc(a){let c=65535;for(const b of a){c^=b;for(let i=0;i<8;i++)c=c&1?(c>>>1)^0xa001:c>>>1}return c}function frame(op,cmd,p=[]){let a=[165,90,op,cmd,p.length>>8,p.length&255,...p],c=crc(a);return Uint8Array.from([...a,0,0])}let queue=Promise.resolve();function send(op,cmd,p=[]){const ch=tx;queue=queue.catch(()=>{}).then(()=>{if(!ch||ch!==tx)throw Error('저울 미연결');return ch.writeValueWithoutResponse(frame(op,cmd,p))});return queue}function receive(v){buffer.push(...new Uint8Array(v.buffer,v.byteOffset,v.byteLength));while(buffer.length>=8){if(buffer[0]!==165||buffer[1]!==90){buffer.shift();continue}let n=buffer[4]*256+buffer[5];if(n>256){buffer.shift();continue}if(buffer.length<n+8)return;let a=buffer.splice(0,n+8),c=crc(a.slice(0,-2));if((a.at(-2)!==0||a.at(-1)!==0)&&c!==(a.at(-2)*256+a.at(-1))){log('CRC 불일치: '+a.map(x=>x.toString(16).padStart(2,'0')).join(' '));continue}let d=new DataView(Uint8Array.from(a.slice(6,-2)).buffer),cmd=a[3];if(cmd===1&&n===9){lastPacket=performance.now();overload=!!d.getUint8(8);if(overload){status('저울 과부하');finish();continue}if(unit!==0){status('데이터 수신 정상 · g 모드 확인 필요');continue}status('DOT 연결됨 · g');sample(d.getInt32(0)/Number($('scale').value),d.getInt16(4)/10)}else if(cmd===5&&n===2){$('battery').textContent='배터리 '+d.getUint8(1)+'%'}else if(cmd===6&&n===1&&a[2]!==3){unit=d.getUint8(0);if(unit===1)send(3,6,[0]).then(()=>send(2,6)).catch(e=>log(e.message));else status('DOT 연결됨 · g')}else if(a[2]===3&&n===1){log('명령 '+cmd+' 응답 '+d.getUint8(0));if(cmd===13&&d.getUint8(0)===1)base=0}}}// Only retry the already authorized device, while this app session stays open.
+.quick-targets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}.quick-targets button{min-height:44px}.quick-targets button[aria-pressed="true"]{background:#d5b16d;color:#101b25;border-color:#ffda84;font-weight:750}.quick-note{text-align:center;min-height:1em;margin:0;color:#aabfce;font-size:.83rem}.preset-line .pair-input{min-width:80px}.preset-box .ab-hint{color:#aabfce;font-size:.84rem;margin:6px 0}</style><main><header><div><h1>LEEU SHOT</h1><small>ESPRESSO PROFILER · v2.1.4 Dual Beta</small></div><div><select id="kind" aria-label="저울 종류"><option value="dot">TIMEMORE DOT</option><option value="pearl">ACAIA PEARL 구형</option><option value="lunar">ACAIA LUNAR 구형</option></select><button id="connect">저울 연결</button> <button id="demo">데모</button></div></header><section><p><small>실험 버전 · 구형 ACAIA 실물 검증 전 · 저울 단위를 g로 설정하세요.</small></p><p id="status">연결 대기</p><small id="battery">배터리 —</small><div class="weight" id="weight">0.0 <small>g</small></div><div class="metrics"><div><small>시간</small><b id="time">0.0 s</b></div><div><small>유속</small><b id="flow">0.0</b><small>g/s</small></div><div><small>비율</small><b id="ratio">1:0.00</b></div></div><canvas id="chart"></canvas><small>흰색: 추출량 · 녹색: 유속 · 노란색: 목표량</small></section><section><div class="controls"><label>원두<select id="bean"><option>아직꿈</option><option>낯선골목</option><option>괜찮아</option><option>기타</option></select></label><div class="amount"><label for="dose">투입량(g)</label><input id="dose" type="number" inputmode="decimal" min="1" max="999.9" required value="18" step="0.1"><div class="dial" id="doseDial" role="slider" tabindex="0" aria-label="투입량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="18"><span aria-hidden="true">18.0</span></div></div><div class="amount"><label for="target">목표량(g)</label><input id="target" type="number" inputmode="decimal" min="1" max="999.9" required value="36" step="0.1"><div class="dial" id="targetDial" role="slider" tabindex="0" aria-label="목표량 다이얼" aria-describedby="dialHint" aria-valuemin="1" aria-valuemax="999.9" aria-valuenow="36"><span aria-hidden="true">36.0</span></div></div><label>시작 방식<select id="mode"><option value="manual">수동</option><option value="auto">첫 방울 자동</option></select></label></div><p class="amount-note"><small id="dialHint">숫자를 직접 입력하거나 원형 다이얼을 돌려 조절하세요. 한 눈금은 0.1g입니다.</small></p><div class="quick-targets" role="group" aria-label="목표량 빠른 선택"><button type="button" id="quickA" aria-pressed="false">A</button><button type="button" id="quickB" aria-pressed="false">B</button><button type="button" id="quickEdit">A·B 편집</button></div><p id="quickNote" class="quick-note" role="status"></p><details class="preset-box" id="presetBox"><summary>원두 프리셋</summary><div class="preset-line"><label for="presetList">저장된 프리셋<select id="presetList"><option value="">프리셋 선택</option></select></label><button type="button" id="presetApply">적용</button><button type="button" id="presetDelete">삭제</button></div><div class="preset-line"><label class="pair-input" for="targetAEdit">목표량 A (g)<input id="targetAEdit" type="number" inputmode="decimal" min="1" max="999.9" step="0.1" placeholder="현재 목표량"></label><label class="pair-input" for="targetBEdit">목표량 B (g)<input id="targetBEdit" type="number" inputmode="decimal" min="1" max="999.9" step="0.1" placeholder="미설정"></label><button type="button" id="pairSave">이 그룹 A·B 저장</button></div><p class="ab-hint">A를 비우면 현재 목표량, B를 비우면 미설정으로 저장합니다. 원두 프리셋 저장 시 A·B도 함께 저장됩니다.</p><div class="preset-line"><label for="presetName">프리셋 이름<input id="presetName" maxlength="40" placeholder="예: 아직꿈 · 에스프레소" autocomplete="off"></label><button type="button" id="presetSave">원두 프리셋 저장</button></div><p id="presetMessage" role="status">목록은 두 그룹이 공유하고, 적용은 이 그룹에만 됩니다.</p></details><p id="hint">컵을 올리고 영점을 맞춘 뒤 시작하세요.</p><div class="actions"><button id="tare">영점</button><button id="start">시작 / 대기</button><button id="stop">종료</button><button id="reset">초기화</button></div></section><section><h3>샷 분석</h3><p id="summary">기록 없음</p><div class="actions"><button id="save">샷 저장</button><button id="csv">CSV 내보내기</button></div><p id="history"></p></section><section><details><summary>연결 진단 / 설정</summary><h3>알림 / 자동 추출</h3><label>알림 음량 <output id="volumeLabel">100%</output><input id="volume" type="range" min="0" max="100" value="100"></label><button id="testSound">3회 알림음 테스트</button><p id="audioStatus">태블릿 미디어 음량도 함께 조절하세요.</p><label><input id="autoArm" type="checkbox" style="width:auto"> 영점 후 첫 방울 자동 대기</label><p><label><input id="autoStop" type="checkbox" style="width:auto" checked> 무게 증가가 멈추면 자동 종료</label></p><label>자동 종료 대기(초)<input id="inactivity" type="number" min="1" max="30" step="0.5" value="3"></label><p>0.2g 이상 증가하면 대기 시간이 갱신됩니다. 종료 결과는 초기화할 때까지 유지됩니다.</p><label>TIMEMORE DOT 무게 원시값 환산 (g당 원시값)<select id="scale"><option value="1000">1000 (mg 가정)</option><option value="10" selected>10 (0.1g 가정)</option><option value="100">100 (0.01g 가정)</option><option value="1">1</option></select></label><p>공식 문서에 무게 배율이 명시되지 않아 알려진 무게로 확인해야 합니다. CRC 0000 예약 필드는 허용합니다. 단위 응답이 없으면 저울이 g 모드인지 직접 확인하세요.</p><button id="confirmGram">저울 g 모드 확인</button> <button id="disconnect">연결 해제</button><pre id="log"></pre></details></section></main><script>
+const group=new URLSearchParams(location.search).get('group')==='2'?'2':'1';const $=id=>document.getElementById(id);const storagePrefix='leeuDual:'+group+':';let dev,tx,rx,buffer=[],demo=false,demoTimer,weight=0,flow=0,base=0,state='idle',startAt=0,elapsed=0,points=[],alerted=false,audio,first=null,unit=null,lastPacket=-Infinity,overload=false,shots=[],finalShot=null,shotConfig=null,lastGrowthAt=0,growthWeight=0,pendingTare=false,tareTimer;try{shots=JSON.parse(localStorage.getItem(storagePrefix+'shots')||'[]')}catch{};const status=s=>$('status').textContent=s;function log(s){$('log').textContent=(s+'\n'+$('log').textContent).slice(0,4000)}function crc(a){let c=65535;for(const b of a){c^=b;for(let i=0;i<8;i++)c=c&1?(c>>>1)^0xa001:c>>>1}return c}function frame(op,cmd,p=[]){let a=[165,90,op,cmd,p.length>>8,p.length&255,...p],c=crc(a);return Uint8Array.from([...a,0,0])}let queue=Promise.resolve();function send(op,cmd,p=[]){const ch=tx;queue=queue.catch(()=>{}).then(()=>{if(!ch||ch!==tx)throw Error('저울 미연결');return ch.writeValueWithoutResponse(frame(op,cmd,p))});return queue}function receive(v){buffer.push(...new Uint8Array(v.buffer,v.byteOffset,v.byteLength));while(buffer.length>=8){if(buffer[0]!==165||buffer[1]!==90){buffer.shift();continue}let n=buffer[4]*256+buffer[5];if(n>256){buffer.shift();continue}if(buffer.length<n+8)return;let a=buffer.splice(0,n+8),c=crc(a.slice(0,-2));if((a.at(-2)!==0||a.at(-1)!==0)&&c!==(a.at(-2)*256+a.at(-1))){log('CRC 불일치: '+a.map(x=>x.toString(16).padStart(2,'0')).join(' '));continue}let d=new DataView(Uint8Array.from(a.slice(6,-2)).buffer),cmd=a[3];if(cmd===1&&n===9){lastPacket=performance.now();retryCount=0;overload=!!d.getUint8(8);if(overload){status('저울 과부하');finish();continue}if(unit!==0){status('데이터 수신 정상 · g 모드 확인 필요');continue}status('DOT 연결됨 · g');sample(d.getInt32(0)/Number($('scale').value),d.getInt16(4)/10)}else if(cmd===5&&n===2){$('battery').textContent='배터리 '+d.getUint8(1)+'%'}else if(cmd===6&&n===1&&a[2]!==3){unit=d.getUint8(0);if(unit===1)send(3,6,[0]).then(()=>send(2,6)).catch(e=>log(e.message));else if(unit===0&&!Number.isFinite(lastPacket))status('DOT 연결됨 · 무게 데이터 확인 중')}else if(a[2]===3&&n===1){log('명령 '+cmd+' 응답 '+d.getUint8(0));if(cmd===13&&d.getUint8(0)===1)base=0}}}// Only retry the already authorized device, while this app session stays open.
 const retryDelays=[1000,2000,4000,8000,10000];
 let kind='dot', heartbeat, abuf=[], previousA=null; const scaleName=()=>kind==='dot'?'DOT':kind==='pearl'?'PEARL':'LUNAR';
-let session=0, retryTimer, retryCount=0, phase='idle';
+let session=0, retryTimer, retryCount=0, phase='idle', readyAt=0, openingTimer;
+const linkKey=storagePrefix+'bluetooth';
+function rememberLink(device){
+  try{localStorage.setItem(linkKey,JSON.stringify({id:device.id,kind}))}catch{}
+}
+function forgetLink(){
+  try{localStorage.removeItem(linkKey)}catch{}
+}
+function claimDevice(device){
+  if(window.parent!==window){
+    const other=window.parent.frames[group==='1'?1:0];
+    if(other&&other!==window&&other.leeuDeviceId===device.id)throw Error('다른 그룹에서 사용 중인 저울입니다.');
+  }
+  window.leeuDeviceId=device.id; dev=device; retryCount=0;
+  dev.addEventListener('gattserverdisconnected',disconnected);
+}
 function clearRetry(){
   clearTimeout(retryTimer); retryTimer=undefined;
 }
 function aFrame(cmd,p){let even=0,odd=0;p.forEach((v,i)=>{if(i%2)odd+=v;else even+=v});return Uint8Array.from([239,221,cmd,...p,even&255,odd&255])}
 function aSend(cmd,p){const ch=tx;queue=queue.catch(()=>{}).then(()=>{if(!ch||ch!==tx)throw Error('저울 미연결');const data=aFrame(cmd,p);return ch.properties.writeWithoutResponse?ch.writeValueWithoutResponse(data):ch.writeValueWithResponse(data)});return queue}
-function aWeight(p){if(p.length<6||p[4]<1||p[4]>4)return;let w=(p[0]+256*p[1]+65536*p[2])/10**p[4];if(p[5]&2)w=-w;let now=performance.now();lastPacket=now;if(unit!==0){status(scaleName()+' 데이터 수신 · g 모드 확인 필요');return}let f=0;if(previousA&&now>previousA.t){let dt=(now-previousA.t)/1000;f=dt<2?Math.max(0,(w-previousA.w)/dt)*.35+previousA.f*.65:0}previousA={w,t:now,f};status(scaleName()+' 연결됨 · g');sample(w,f)}
+function aWeight(p){if(p.length<6||p[4]<1||p[4]>4)return;let w=(p[0]+256*p[1]+65536*p[2])/10**p[4];if(p[5]&2)w=-w;let now=performance.now();lastPacket=now;retryCount=0;if(unit!==0){status(scaleName()+' 데이터 수신 · g 모드 확인 필요');return}let f=0;if(previousA&&now>previousA.t){let dt=(now-previousA.t)/1000;f=dt<2?Math.max(0,(w-previousA.w)/dt)*.35+previousA.f*.65:0}previousA={w,t:now,f};status(scaleName()+' 연결됨 · g');sample(w,f)}
 function aReceive(v){abuf.push(...new Uint8Array(v.buffer,v.byteOffset,v.byteLength));while(abuf.length>=6){if(abuf[0]!==239||abuf[1]!==221){abuf.shift();continue}let n=abuf[3];if(n<1||n>128){abuf.shift();continue}if(abuf.length<n+5)return;let a=abuf.splice(0,n+5),p=a.slice(3,-2),expected=aFrame(a[2],p);if(expected.at(-1)!==a.at(-1)||expected.at(-2)!==a.at(-2)){log('ACAIA 체크섬 불일치');continue}if(a[2]===8&&p.length>=3){let b=p[1]&127;if(b<=100)$('battery').textContent='배터리 '+b+'%';unit=p[2]===2?0:null;if(unit!==0)previousA=null}else if(a[2]===12&&p[1]===5)aWeight(p.slice(2));else if(a[2]===12&&p[1]===11&&p[4]===5)aWeight(p.slice(5));}}
 function onWeightUpdate(event){
   if(event.target===rx)(kind==='dot'?receive:aReceive)(event.target.value);
@@ -25,11 +40,12 @@ function clearLink(){
   $('battery').textContent='배터리 —';
 }
 function endLink(){
-  ++session; clearRetry();
+  ++session; clearRetry(); clearTimeout(openingTimer); openingTimer=undefined;
   const old=dev; dev=null; window.leeuDeviceId=null; phase='idle';
   old?.removeEventListener('gattserverdisconnected',disconnected);
   clearLink();
   if(old?.gatt)old.gatt.disconnect();
+  $('kind').disabled=false;
   $('connect').disabled=false;
 }
 function queueRetry(){
@@ -42,24 +58,42 @@ function queueRetry(){
     openLink(device,token,true);
   },delay);
 }
-function disconnected(event){
-  if(event.target!==dev||phase!=='ready')return;
-  clearLink();
-  if(state==='running')finish();
-  else if(state==='armed')reset();
-  retryCount=0;
+function waitForScale(reason){
+  if(!dev)return;
   phase='waiting';
-  status('연결 끊김 · 저울 켜짐 대기 중');
+  const wasRunning=state==='running';
+  clearLink();
+  if(wasRunning){
+    finish();
+    $('hint').textContent='저울 연결 중단으로 샷 종료 · 기존 기록 유지';
+  }else if(state==='armed')reset();
+  if(dev.gatt.connected)dev.gatt.disconnect();
+  status(reason+' · 저울 켜짐 대기 중');
   $('connect').disabled=false;
+  $('kind').disabled=false;
   queueRetry();
+}
+function disconnected(event){
+  if(event.target!==dev||phase!=='ready'||dev.gatt.connected)return;
+  waitForScale('연결 끊김');
+}
+function checkLink(){
+  if(document.hidden||phase!=='ready'||!dev)return;
+  if(!dev.gatt.connected)waitForScale('연결 끊김');
+  else if(performance.now()-Math.max(lastPacket,readyAt)>15000)
+    waitForScale('무게 데이터 수신 중단');
 }
 async function openLink(device,token,retry){
   const current=()=>token===session&&device===dev;
-  const check=()=>{if(!current()||!device.gatt.connected)throw Error('저울 연결이 끊겼습니다.')};
+  let expired=false;
+  const check=()=>{if(expired||!current()||!device.gatt.connected)throw Error('저울 연결이 끊겼습니다.')};
   phase='opening';
+  $('kind').value=kind;
+  $('kind').disabled=true;
   $('connect').disabled=true;
   status(scaleName()+(retry?' 자동 재연결 중…':' 연결 중…'));
-  try{
+  const isDot=kind==='dot';
+  const establish=async()=>{
     const server=await device.gatt.connect(); check();
     const service=await server.getPrimaryService(kind==='dot'?0xfff0:0x1820); check();
     const write=await service.getCharacteristic(kind==='dot'?0xfff2:0x2a80); check();
@@ -67,25 +101,40 @@ async function openLink(device,token,retry){
     tx=write; rx=notify;
     rx.addEventListener('characteristicvaluechanged',onWeightUpdate);
     await rx.startNotifications(); check();
-    status(scaleName()+' 연결됨 · 데이터 확인 중');
+    if(!Number.isFinite(lastPacket))status(scaleName()+' 연결됨 · 무게 데이터 확인 중');
     if(kind==='dot'){await send(2,6); check(); await send(2,5); check(); await send(2,6,[]).catch(()=>{}); check();}
-    else {await aSend(11,Array(15).fill(45));check();await aSend(12,[9,0,1,1,2,2,5,3,4]);check();await aSend(0,[2,0]);check();heartbeat=setInterval(()=>{if(current()&&device.gatt.connected)aSend(0,[2,0]).catch(e=>log(e.message))},2000);}
-    phase='ready'; retryCount=0;
+    else {await aSend(11,Array(15).fill(45));check();await aSend(12,[9,0,1,1,2,2,5,3,4]);check();await aSend(0,[2,0]);check();}
+  };
+  try{
+    const timeout=new Promise((_,reject)=>{
+      openingTimer=setTimeout(()=>{
+        expired=true;
+        reject(Error('저울 연결 응답 시간 초과'));
+      },12000);
+    });
+    await Promise.race([establish(),timeout]); check();
+    phase='ready'; readyAt=performance.now();
+    rememberLink(device);
+    if(!isDot)heartbeat=setInterval(()=>{
+      if(current()&&phase==='ready'&&device.gatt.connected)aSend(0,[2,0]).catch(e=>log(e.message));
+    },2000);
   }catch(error){
     if(!current())return;
-    clearLink();
-    if(device.gatt.connected)device.gatt.disconnect();
     log(error.message);
-    if(retry){
-      phase='waiting';
-      status('연결 끊김 · 저울 켜짐 대기 중');
-      queueRetry();
+    if(retry||expired||error.name==='NetworkError'){
+      // Cancel a stalled native connect even when gatt.connected is still false.
+      device.gatt.disconnect();
+      waitForScale('연결 끊김');
     }else{
       endLink();
-      status(error.message);
+      status('저울 연결 실패 · '+error.message);
     }
   }finally{
-    if(current())$('connect').disabled=phase==='ready';
+    if(current()){
+      clearTimeout(openingTimer); openingTimer=undefined;
+      $('connect').disabled=phase==='ready';
+      $('kind').disabled=phase==='ready';
+    }
   }
 }
 async function connect(){
@@ -96,17 +145,37 @@ async function connect(){
   try{
     const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0xfff0,0x180a,0x1820]});
     if(token!==session)return;
-    if(window.parent!==window){const other=window.parent.frames[group==='1'?1:0];if(other&&other!==window&&other.leeuDeviceId===device.id)throw Error('다른 그룹에서 사용 중인 저울입니다.');}window.leeuDeviceId=device.id;dev=device; retryCount=0;
-    dev.addEventListener('gattserverdisconnected',disconnected);
+    claimDevice(device);
     await openLink(dev,token,false);
   }catch(error){
     if(token!==session)return;
     endLink(); status(error.name==='NotFoundError'?'저울 선택을 취소했어요.':error.message);
   }
 }
+async function restoreLink(){
+  const token=session;
+  try{
+    const remembered=JSON.parse(localStorage.getItem(linkKey)||'null');
+    if(!remembered||!['dot','pearl','lunar'].includes(remembered.kind))return;
+    $('kind').value=remembered.kind;
+    if(!navigator.bluetooth?.getDevices)return;
+    const devices=await navigator.bluetooth.getDevices();
+    if(token!==session||dev||demo)return;
+    const device=devices.find(d=>d.id===remembered.id);
+    if(!device){status('연결 대기 · 저울 연결을 한 번 눌러주세요');return}
+    claimDevice(device);
+    kind=remembered.kind; phase='waiting';
+    status(scaleName()+' · 저장된 저울 연결 대기 중');
+    queueRetry();
+  }catch(error){if(token===session)log(error.message)}
+}
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)clearRetry();
-  else queueRetry();
+  else {
+    // Background timers may have been paused. Give notifications time to resume.
+    readyAt=performance.now();
+    checkLink(); queueRetry();
+  }
 });
 async function unlock(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();await audio.resume();if(audio.state!=='running')throw Error('오디오 재생 대기');return true}catch(e){$('audioStatus').textContent='알림음을 사용할 수 없습니다. 테스트 버튼을 다시 눌러주세요.';return false}}
 async function beep(){if(!await unlock())return;const volume=Math.max(0,Math.min(100,Number($('volume').value)))/100;const t=audio.currentTime+.02;for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),at=t+i*.3;o.type='square';o.frequency.value=group==='1'?2400:1600;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.45*volume,at+.008);g.gain.setValueAtTime(.45*volume,at+.19);g.gain.linearRampToValueAtTime(0,at+.21);o.connect(g).connect(audio.destination);o.start(at);o.stop(at+.22);o.onended=()=>{o.disconnect();g.disconnect()}}$('audioStatus').textContent=volume?'3회 알림음 · '+Math.round(volume*100)+'%':'알림 음량 0% · 무음'}
@@ -171,7 +240,7 @@ function mountDial(id,fallback){
 }
 function render(){let w=finalShot?finalShot.w:weight-base;let f=finalShot?finalShot.f:flow;$('weight').innerHTML=w.toFixed(1)+' <small>g</small>';$('weight').classList.toggle('green',alerted);$('time').textContent=elapsed.toFixed(1)+' s';$('flow').textContent=f.toFixed(1);$('ratio').textContent='1:'+(finalShot?finalShot.ratio:Math.max(0,w)/Math.max(.1,shotConfig?.dose||Number($('dose').value)||18)).toFixed(2);draw()}function draw(){let c=$('chart'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=r.width*d;c.height=r.height*d}let x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);let W=r.width,H=r.height,L=35,B=H-25,R=W-35,T=15,tm=Math.max(30,elapsed),wm=Math.max(40,(finalShot?.target||shotConfig?.target||(Number($('target').value)||36))*1.15,...points.map(p=>p.w)),fm=Math.max(4,...points.map(p=>p.f));x.clearRect(0,0,W,H);x.font='11px system-ui';for(let i=0;i<=4;i++){let y=B-(B-T)*i/4;x.strokeStyle='#405563';x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.fillStyle='#afc3d0';x.fillText((wm*i/4).toFixed(0),2,y);x.fillStyle='#66e5a1';x.fillText((fm*i/4).toFixed(1),R+4,y);x.fillText((tm*i/4).toFixed(0)+'s',L+(R-L)*i/4-8,H-5)}let y=B-(B-T)*(finalShot?.target||shotConfig?.target||(Number($('target').value)||36))/wm;x.strokeStyle='#d9b66f';x.setLineDash([5,4]);x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.setLineDash([]);for(let [k,m,col] of [['w',wm,'#fff'],['f',fm,'#66e5a1']]){x.strokeStyle=col;x.lineWidth=2;x.beginPath();points.forEach((p,i)=>{let a=L+p.t/tm*(R-L),b=B-p[k]/m*(B-T);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke()}}function finish(){if(state!=='running'&&state!=='armed')return;state='done';let p=points.at(-1)||{w:0,f:0,t:0};elapsed=p.t;finalShot={...p,...shotConfig,ratio:Math.max(0,p.w)/shotConfig.dose};let avg=p.w/Math.max(.1,p.t),peak=Math.max(0,...points.map(p=>p.f));$('summary').textContent=`${p.w.toFixed(1)}g · ${p.t.toFixed(1)}초 · 평균 ${avg.toFixed(2)}g/s · 최대 ${peak.toFixed(1)}g/s · 첫 방울 ${first===null?'미감지':first.toFixed(1)+'초'}`;$('hint').textContent='추출 종료 · 초기화할 때까지 결과 보관';render()}
 function reset(){clearTimeout(tareTimer);pendingTare=false;state='idle';finalShot=null;shotConfig=null;points=[];elapsed=0;first=null;alerted=false;$('summary').textContent='기록 없음';$('hint').textContent='컵을 올리고 영점을 맞춘 뒤 시작하세요.';render()}
-function stopDemo(){clearInterval(demoTimer);demo=false} $('confirmGram').onclick=()=>{if(tx&&confirm('저울의 실제 단위가 g인지 확인했나요?')){unit=0;previousA=null;log('사용자가 g 단위 확인')}};$('connect').onclick=connect;$('disconnect').onclick=()=>{stopDemo();endLink();if(state==='running')finish();else if(state==='armed')reset();status('연결 해제 · 자동 재연결 중지')};$('demo').onclick=()=>{endLink();stopDemo();if(state==='running')finish();else if(state==='armed')reset();if(state==='done'){status('결과 보관 중 · 초기화 후 데모를 시작하세요');return}reset();demo=true;base=0;weight=0;status('데모 모드 · 가상 데이터');demoTimer=setInterval(()=>{let t=state==='running'?(performance.now()-startAt)/1000:0;if(state==='armed')sample(.4,1);else if(state==='running')sample(Math.max(0,t-3)*1.4, t>3?1.4:0)},100)};$('tare').onclick=async()=>{unlock();if(state!=='idle'){status('초기화 후 영점을 맞춰주세요');return}if(demo){base=weight;if($('autoArm').checked)startShot(true);render();return}try{pendingTare=true;await (kind==='dot'?send(3,13):aSend(4,[0]));$('hint').textContent='영점 명령 전송 · 0g 확인 중';if(pendingTare)tareTimer=setTimeout(()=>{pendingTare=false;$('hint').textContent='영점 확인 시간 초과 · 저울 표시를 확인하세요'},3000)}catch(e){pendingTare=false;status(e.message)}};$('start').onclick=()=>{unlock();startShot()};$('stop').onclick=()=>{finish();render()};$('reset').onclick=reset;function history(){$('history').textContent='저장된 샷 '+shots.length+'개'}$('save').onclick=()=>{if(state!=='done'||!points.length)return;shots.push({date:new Date().toISOString(),bean:finalShot.bean,dose:finalShot.dose,target:finalShot.target,demo,points:[...points]});try{localStorage.setItem(storagePrefix+'shots',JSON.stringify(shots));history()}catch(e){status('저장 실패: '+e.message)}};function presetCSVName(value){let name=String(value??'').replace(/[\r\n]/g,' ');if(/^[\s\uFEFF]*[=+\-@]/.test(name))name="'"+name;return '"'+name.replace(/"/g,'""')+'"'};$('csv').onclick=()=>{let rows=['date,bean,dose,target,demo,time_s,weight_g,flow_g_s'];for(let s of shots)for(let p of s.points)rows.push([s.date,presetCSVName(s.bean),s.dose,s.target,s.demo,p.t.toFixed(3),p.w.toFixed(3),p.f.toFixed(3)].join(','));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}));a.download='leeu-shot-group-'+group+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};setInterval(()=>{if(state==='running'&&$('autoStop').checked&&points.some(p=>p.w>=.3)&&performance.now()-lastGrowthAt>=Math.max(1,Math.min(30,Number($('inactivity').value)||3))*1000){finish()}if(!demo&&tx&&state==='running'&&performance.now()-lastPacket>2000){finish();status('데이터 수신 중단 · 샷 종료')}},250);$('testSound').onclick=beep;for(const id of ['volume','autoArm','autoStop','inactivity','scale']){let saved;try{saved=JSON.parse(localStorage.getItem(storagePrefix+'setting:'+id))}catch{}if(saved!==null&&saved!==undefined&&(id!=='scale'||['1000','10','100','1'].includes(String(saved)))){if($(id).type==='checkbox')$(id).checked=!!saved;else $(id).value=saved}$(id).oninput=()=>{if(id==='volume')$('volumeLabel').textContent=$(id).value+'%';try{localStorage.setItem(storagePrefix+'setting:'+id,JSON.stringify($(id).type==='checkbox'?$(id).checked:$(id).value))}catch{}}}$('volumeLabel').textContent=$('volume').value+'%';window.addEventListener('resize',render);mountDial('dose',18);mountDial('target',36);history();render();document.querySelector('h1').textContent='GROUP '+group.padStart(2,'0');document.body.dataset.group=group;
+function stopDemo(){clearInterval(demoTimer);demo=false} $('confirmGram').onclick=()=>{if(tx&&confirm('저울의 실제 단위가 g인지 확인했나요?')){unit=0;previousA=null;log('사용자가 g 단위 확인')}};$('connect').onclick=connect;$('disconnect').onclick=()=>{stopDemo();forgetLink();endLink();if(state==='running')finish();else if(state==='armed')reset();status('연결 해제 · 자동 재연결 중지')};$('demo').onclick=()=>{endLink();stopDemo();if(state==='running')finish();else if(state==='armed')reset();if(state==='done'){status('결과 보관 중 · 초기화 후 데모를 시작하세요');return}reset();demo=true;base=0;weight=0;status('데모 모드 · 가상 데이터');demoTimer=setInterval(()=>{let t=state==='running'?(performance.now()-startAt)/1000:0;if(state==='armed')sample(.4,1);else if(state==='running')sample(Math.max(0,t-3)*1.4, t>3?1.4:0)},100)};$('tare').onclick=async()=>{unlock();if(state!=='idle'){status('초기화 후 영점을 맞춰주세요');return}if(demo){base=weight;if($('autoArm').checked)startShot(true);render();return}try{pendingTare=true;await (kind==='dot'?send(3,13):aSend(4,[0]));$('hint').textContent='영점 명령 전송 · 0g 확인 중';if(pendingTare)tareTimer=setTimeout(()=>{pendingTare=false;$('hint').textContent='영점 확인 시간 초과 · 저울 표시를 확인하세요'},3000)}catch(e){pendingTare=false;status(e.message)}};$('start').onclick=()=>{unlock();startShot()};$('stop').onclick=()=>{finish();render()};$('reset').onclick=reset;function history(){$('history').textContent='저장된 샷 '+shots.length+'개'}$('save').onclick=()=>{if(state!=='done'||!points.length)return;shots.push({date:new Date().toISOString(),bean:finalShot.bean,dose:finalShot.dose,target:finalShot.target,demo,points:[...points]});try{localStorage.setItem(storagePrefix+'shots',JSON.stringify(shots));history()}catch(e){status('저장 실패: '+e.message)}};function presetCSVName(value){let name=String(value??'').replace(/[\r\n]/g,' ');if(/^[\s\uFEFF]*[=+\-@]/.test(name))name="'"+name;return '"'+name.replace(/"/g,'""')+'"'};$('csv').onclick=()=>{let rows=['date,bean,dose,target,demo,time_s,weight_g,flow_g_s'];for(let s of shots)for(let p of s.points)rows.push([s.date,presetCSVName(s.bean),s.dose,s.target,s.demo,p.t.toFixed(3),p.w.toFixed(3),p.f.toFixed(3)].join(','));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}));a.download='leeu-shot-group-'+group+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};setInterval(()=>{checkLink();if(state==='running'&&$('autoStop').checked&&points.some(p=>p.w>=.3)&&performance.now()-lastGrowthAt>=Math.max(1,Math.min(30,Number($('inactivity').value)||3))*1000){finish()}if(!demo&&tx&&state==='running'&&performance.now()-lastPacket>2000){finish();$('hint').textContent='무게 데이터 수신 중단으로 샷 종료 · 기존 기록 유지'}},250);$('testSound').onclick=beep;for(const id of ['volume','autoArm','autoStop','inactivity','scale']){let saved;try{saved=JSON.parse(localStorage.getItem(storagePrefix+'setting:'+id))}catch{}if(saved!==null&&saved!==undefined&&(id!=='scale'||['1000','10','100','1'].includes(String(saved)))){if($(id).type==='checkbox')$(id).checked=!!saved;else $(id).value=saved}$(id).oninput=()=>{if(id==='volume')$('volumeLabel').textContent=$(id).value+'%';try{localStorage.setItem(storagePrefix+'setting:'+id,JSON.stringify($(id).type==='checkbox'?$(id).checked:$(id).value))}catch{}}}$('volumeLabel').textContent=$('volume').value+'%';window.addEventListener('resize',render);mountDial('dose',18);mountDial('target',36);history();render();document.querySelector('h1').textContent='GROUP '+group.padStart(2,'0');document.body.dataset.group=group;restoreLink();
 
 const presetKey='leeuDual:beanPresets:v1';
 const appliedKey=storagePrefix+'beanPresetApplied:v1';
