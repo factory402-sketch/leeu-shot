@@ -1,1 +1,33 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEEU SHOT v2.1.5 Dual Beta</title><style>*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eef4f8;font:16px system-ui}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px}h1{font-size:20px;margin:0;flex:1}button,a{color:inherit;background:#293f50;border:1px solid #577083;border-radius:8px;padding:8px;text-decoration:none;font:inherit}main{display:grid;grid-template-columns:1fr 1fr;gap:5px;height:calc(100dvh - 100px)}iframe{border:0;width:100%;height:100%;min-width:0}main.single{grid-template-columns:1fr}main.single iframe:nth-child(2){display:none}p{font-size:12px;color:#aabfce;margin:0 12px 8px}@media(max-width:650px) and (orientation:portrait){main:not(.single){grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:1800px}}</style><header><h1>LEEU SHOT · v2.1.5 Dual Beta</h1><button id="single">SINGLE</button><button id="dual">DUAL</button><button id="full">전체 화면</button><a href="../beta/">v2.0</a></header><p>두 그룹에 서로 다른 저울을 연결하세요. SINGLE 전환 시 GROUP 02는 숨겨지지만 연결 및 추출은 유지됩니다. 실물 검증 전.</p><main id="panels"><iframe title="Group 01" src="shot.html?group=1&v=2.1.5" allow="bluetooth; autoplay"></iframe><iframe title="Group 02" src="shot.html?group=2&v=2.1.5" allow="bluetooth; autoplay"></iframe></main><script>const p=document.getElementById('panels');document.getElementById('single').onclick=()=>p.classList.add('single');document.getElementById('dual').onclick=()=>p.classList.remove('single');document.getElementById('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){alert(e.message)}};</script></html>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LEEU SHOT v2.1.6 Dual Beta</title><style>*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eef4f8;font:16px system-ui}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px}h1{font-size:20px;margin:0;flex:1}button,a{color:inherit;background:#293f50;border:1px solid #577083;border-radius:8px;padding:8px;text-decoration:none;font:inherit}main{display:grid;grid-template-columns:1fr 1fr;gap:5px;height:calc(100dvh - 100px)}iframe{border:0;width:100%;height:100%;min-width:0}main.single{grid-template-columns:1fr}main.single iframe:nth-child(2){display:none}p{font-size:12px;color:#aabfce;margin:0 12px 8px}@media(max-width:650px) and (orientation:portrait){main:not(.single){grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:1800px}}
+#phone{border-color:#a7895e;color:#ffdfaa}header button[aria-pressed=true]{background:#ddbb81;color:#211b13;border-color:#f2d6a4}
+#phoneGuide{display:none;margin:0;color:#e5c790;font-size:11px}
+body.phone{min-height:100dvh;display:flex;flex-direction:column;gap:6px;padding:0 max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+body.phone header{padding:5px 1px 0;gap:5px;flex-wrap:nowrap;min-width:0}
+body.phone h1{font-size:clamp(11px,3.1vw,16px);white-space:nowrap}
+#shortBrand{display:none}
+body.phone #shortBrand{display:inline}
+body.phone #longBrand,body.phone #single,body.phone header>a,body.phone #normalGuide{display:none}
+body.phone header button{white-space:nowrap;font-size:12px;padding:5px 8px;min-height:32px}
+body.phone #panels{flex:1;height:auto;min-height:max(210px,calc(100dvh - 52px - env(safe-area-inset-bottom)));grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr;gap:7px}
+@media(orientation:portrait){body.phone #phoneGuide{display:block}body.phone #panels{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(245px,1fr));min-height:max(498px,calc(100dvh - 72px - env(safe-area-inset-bottom)))}}
+</style><header><h1><span id="longBrand">LEEU SHOT · v2.1.6 Dual Beta</span><span id="shortBrand">LEEU SHOT · DUAL</span></h1><button id="single" aria-pressed="false">SINGLE</button><button id="dual" aria-pressed="true">DUAL</button><button id="phone" aria-pressed="false">폰 가로</button><button id="full">전체 화면</button><a href="../beta/">v2.0</a></header><p id="normalGuide">두 그룹에 서로 다른 저울을 연결하세요. SINGLE 전환 시 GROUP 02는 숨겨지지만 연결 및 추출은 유지됩니다. 실물 검증 전.</p><p id="phoneGuide">휴대폰을 가로로 돌리면 두 그룹이 나란히 표시됩니다.</p><main id="panels"><iframe title="Group 01" src="shot.html?group=1&v=2.1.6" allow="bluetooth; autoplay"></iframe><iframe title="Group 02" src="shot.html?group=2&v=2.1.6" allow="bluetooth; autoplay"></iframe></main><script>
+const by=id=>document.getElementById(id);
+const panels=by('panels'), frames=[...panels.querySelectorAll('iframe')];
+let viewMode='dual';
+function syncFrame(frame){
+  frame.contentWindow?.leeuSetPhoneView?.(viewMode==='phone');
+}
+function setMode(mode){
+  if(!['single','dual','phone'].includes(mode))return;
+  viewMode=mode;
+  document.body.classList.toggle('phone',mode==='phone');
+  panels.classList.toggle('single',mode==='single');
+  for(const name of ['single','dual','phone'])by(name).setAttribute('aria-pressed',String(mode===name));
+  frames.forEach(syncFrame);
+}
+window.leeuSetDualMode=setMode;
+frames.forEach(frame=>frame.addEventListener('load',()=>syncFrame(frame)));
+for(const mode of ['single','dual','phone'])by(mode).onclick=()=>setMode(mode);
+if(!document.fullscreenEnabled)by('full').hidden=true;
+by('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){alert(e.message)}};
+</script></html>
